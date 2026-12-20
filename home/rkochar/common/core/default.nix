@@ -56,7 +56,6 @@ in
     home.packages = builtins.attrValues {
         inherit (pkgs)
 
-        # FIXME(starter): add/edit as desired
         # Packages that don't have custom configs go here
         curl
         pciutils
@@ -71,6 +70,9 @@ in
         asn
         btop
         nix-inspect
+        keepassxc
+        tradingview
+        pdfarranger
         ;
     };
 

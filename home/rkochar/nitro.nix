@@ -15,6 +15,7 @@
     #
     # FIXME(starter): add or remove any optional config directories or files here
     common/optional/browsers
+    common/optional/bazel
     # common/optional/desktops
     # common/optional/comms
     common/optional/media
