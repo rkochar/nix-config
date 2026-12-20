@@ -14,7 +14,7 @@
           "--time"
           "--remember"
           "--sessions ${config.services.displayManager.sessionData.desktops}/share/wayland-sessions"
-          "--cmd '${config.programs.uwsm.package}/bin/uwsm start -F -- /run/current-system/sw/bin/Hyprland'"
+          "--cmd '${config.programs.uwsm.package}/bin/uwsm start -F -e -D Hyprland -- /run/current-system/sw/bin/start-hyprland'"
           # "--cmd '${config.programs.uwsm.package}/bin/uwsm start -e -D Hyprland hyprland.desktop'"
         ];
       };

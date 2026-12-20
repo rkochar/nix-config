@@ -18,7 +18,6 @@ in
         ])
         ./${platform}.nix
 
-        # FIXME(starter): add/edit as desired
         ./${hostSpec.shell}.nix
         # ./darwin.nix
         ./direnv.nix
@@ -28,6 +27,7 @@ in
         ./fonts.nix
         ./home-manager.nix
         ./git.nix
+        ./keypassxc.nix
         ./kitty.nix
         ./neovim.nix
         ./nixos.nix
@@ -70,7 +70,6 @@ in
         asn
         btop
         nix-inspect
-        keepassxc
         tradingview
         pdfarranger
         file

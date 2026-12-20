@@ -177,7 +177,7 @@
     };
 
     Install.WantedBy = lib.mkForce [
-      "wayland-session@hyprland.desktop.target"
+      "wayland-session@start\\x2dhyprland.target"
     ];
   };
 }

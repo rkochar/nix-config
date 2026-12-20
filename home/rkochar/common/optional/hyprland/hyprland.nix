@@ -19,10 +19,28 @@
     systemd.enable = false;
 
     # Hyprland 0.55+ uses native Lua.
-    # configType = "lua";
+    configType = "lua";
 
     extraConfig = ''
       -- Monitors
+      -- TODO: Move this config to host specific nix files
+      -- Laptop display
+      hl.monitor({
+        output = "eDP-1",
+        mode = "1920x1080@60",
+        position = "0x0",
+        scale = 1,
+      })
+
+      -- External HDMI display
+      hl.monitor({
+        output = "HDMI-A-1",
+        mode = "1920x1080@60",
+        position = "auto-right",
+        scale = 1,
+      })
+
+      -- Fallback for other displays
       hl.monitor({
         output = "",
         mode = "preferred",
