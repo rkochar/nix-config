@@ -3,9 +3,11 @@ config,
 ...
 }:
 {
+    # xdg.autostart.enable = true;
+
     programs.keepassxc =
         {
             enable = true;
-            autostart = true;
+            autostart = false;  # Don't want to launch the application for Hyprland.
         };
 }

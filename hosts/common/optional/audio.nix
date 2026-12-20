@@ -1,15 +1,21 @@
-# NOTE(starter): configure your audio needs as required.
 { pkgs, ... }:
 {
-  services.pulseaudio.enable = false;
+  # https://wiki.nixos.org/wiki/PipeWire
   security.rtkit.enable = true;
-  services.pipewire = {
-    enable = true;
-    alsa.enable = true;
-    alsa.support32Bit = true;
-    pulse.enable = true;
-    wireplumber.enable = true;
-    jack.enable = true;
+
+  services = {
+    pulseaudio.enable = false;
+
+    pipewire = {
+      enable = true;
+      alsa = {
+        enable = true;
+        support32Bit = true;
+      };
+      pulse.enable = true;
+      wireplumber.enable = true;
+      jack.enable = false;  # deprecated for introducing impurity. See wiki and https://discourse.nixos.org/t/confusing-errors-suggestions/29473
+    };
   };
 
   environment.systemPackages = builtins.attrValues {

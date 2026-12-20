@@ -5,22 +5,12 @@
     ...
 }:
 let
-    # not in nixpkgs
-    multiple-cursors = pkgs.vimUtils.buildVimPlugin {
-        name = "multiple-cursors";
-        src = pkgs.fetchFromGitHub {
-            owner = "brenton-leighton";
-            repo = "multiple-cursors.nvim";
-            rev = "eae76d4c5f7ede2d45746dc2affb5e7a139e4aa8";
-            hash = "sha256-iLQT+M0wL/Bh0zzgLSozSRjsELzKochMlM6djUwg/og=";
-        };
-    };
     coop = pkgs.vimUtils.buildVimPlugin {
         name = "coop";
         src = pkgs.fetchFromGitHub {
             owner = "gregorias";
             repo = "coop.nvim";
-            rev = "b156e541316aee14be4ae64c93ed8bddb6d03bc1";
+            rev = "8a7fcb4b76886fa82b8d36a017bd332b94da6b32";
             hash = "sha256-S6iGmdakI714Im0tetgfASbe0K4/olYsjj26+WP+rSU=";
         };
     };
@@ -29,7 +19,7 @@ let
         src = pkgs.fetchFromGitHub {
             owner = "gregorias";
             repo = "coerce.nvim";
-            tag = "v5.0.0";
+            tag = "v6.0.1";
             hash = "sha256-7PTBXcIXefNChRHLtIMCmEzQ1PttmqRqYMJvta+1eGA=";
         };
     };
@@ -69,7 +59,7 @@ in
 
             # Movement
             nvim-surround
-            multiple-cursors
+            multiple-cursors-nvim
             nvim-spider  # optimize web
             dial-nvim  # improved <c-a> and <c-x>
             coerce  # requires coop

@@ -1,63 +1,65 @@
-require('nvim-treesitter.configs').setup {
-    enable = true,
-    disable = function(lang, buf)
-        local max_filesize = 100 * 1024 -- 100 KB
-        local ok, stats = pcall(vim.loop.fs_stat, vim.api.nvim_buf_get_name(buf))
-        if does_treesitter_parser_exist and ok and stats and stats.size > max_filesize then
-            return true
-        end
-    end,
-    additional_vim_regex_highlighting = true,
-    indent = {
-        enable = true;
-    },
-}
+-- Lua module: treesitter. Nix supplies the parsers and queries via withAllGrammars.
+local api, ts = vim.api, vim.treesitter
+local max_bytes = 100 * 1024
+local indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
 
--- https://github.com/nvim-treesitter/nvim-treesitter/issues/2108#issuecomment-995069984
-function does_treesitter_parser_exist()
-    local parsers = require("nvim-treesitter.parsers")
-    local lang = parsers.get_buf_lang()
-    return parsers.get_parser_configs()[lang] and parsers.has_parser(lang)
+local function too_large(buf)
+  local name = api.nvim_buf_get_name(buf)
+  local stat = name ~= "" and vim.uv.fs_stat(name)
+  if stat and stat.size > max_bytes then
+    return true
+  end
+  -- Also handle a new or unsaved buffer with no matching file on disk.
+  return api.nvim_buf_get_offset(buf, api.nvim_buf_line_count(buf)) > max_bytes
 end
 
--- https://github.com/nvim-treesitter/nvim-treesitter/tree/main?tab=readme-ov-file#highlighting
-vim.api.nvim_create_autocmd('FileType', {
-    pattern = { '*' },
-    callback = function(args)
-        if does_treesitter_parser_exist() then
-            -- https://github.com/nvim-treesitter/nvim-treesitter/tree/main?tab=readme-ov-file#indentation
-            vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
-        end
-    end,
-})
+local function configure(event)
+  local buf = event.buf
+  local bo = vim.bo[buf]
+  if bo.buftype ~= "" or bo.filetype == "" then
+    return
+  end
 
--- nvim-treesitter breaking change
--- -- https://github.com/nvim-treesitter/nvim-treesitter/issues/2108#issuecomment-995069984
--- function does_treesitter_parser_exist()
---     return pcall(vim.treesitter.get_parser, buf)
--- end
---
--- -- https://github.com/nvim-treesitter/nvim-treesitter/tree/main?tab=readme-ov-file#highlighting
--- vim.api.nvim_create_autocmd('FileType', {
---     pattern = { '*' },
---     callback = function(args)
---         local file = vim.api.nvim_buf_get_name(args.buf)
---         local ok, stats = pcall(vim.loop.fs_stat, file)
---         local max_filesize = 100*1024
---
---         if ok and stats and stats.size > max_filesize then
---             return
---         end
---
---         pcall(vim.treesitter.start, args.buf)
---         if does_treesitter_parser_exist() then
---             -- https://github.com/nvim-treesitter/nvim-treesitter/tree/main?tab=readme-ov-file#indentation
---             vim.bo.indentexpr = "v:lua.require('nvim-treesitter').indentexpr()"
---         end
---     end,
--- })
+  -- Check size before trying to load a parser. A filetype plugin may have
+  -- already enabled highlighting for a built-in language.
+  if too_large(buf) then
+    ts.stop(buf)
+    if bo.indentexpr == indentexpr then
+      bo.indentexpr = ""
+    end
+    return
+  end
+
+  -- Neovim resolves the buffer's filetype to a parser language (e.g. sh -> bash).
+  -- On Neovim 0.12 a missing parser returns nil and an error message.
+  local parser = ts.get_parser(buf)
+  if not parser then
+    return
+  end
+
+  local lang = parser:lang()
+  if ts.query.get(lang, "highlights") then
+    if not vim.b[buf].ts_highlight then
+      ts.start(buf, lang)
+    end
+    -- Preserve the requested additional Vim regex highlighting.
+    bo.syntax = "ON"
+  end
+
+  -- Keep the filetype's own indentation if it has no Tree-sitter indent query.
+  if ts.query.get(lang, "indents") then
 
 vim.opt.foldcolumn = "auto"
+    bo.indentexpr = indentexpr
+  end
+end
+
+api.nvim_create_autocmd("FileType", {
+  group = api.nvim_create_augroup("UserTreeSitterSetup", { clear = true }),
+  callback = configure,
+  desc = "Enable Tree-sitter highlighting and indentation for supported files",
+})
+
 -- vim.opt.foldcolumn = "auto:[1-3]"
 vim.opt.foldlevel = 99
 vim.opt.foldlevelstart = 99

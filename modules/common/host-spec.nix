@@ -65,7 +65,7 @@
             let
               user = config.hostSpec.username;
             in
-            if pkgs.stdenv.isLinux then "/home/${user}" else "/Users/${user}";
+            if pkgs.stdenv.hostPlatform.isLinux then "/home/${user}" else "/Users/${user}";
         };
         persistFolder = lib.mkOption {
           type = lib.types.str;
@@ -99,7 +99,7 @@
           default = false;
           description = "Used to indicate a host that uses work resources";
         };
-        # Sometimes we can't use pkgs.stdenv.isLinux due to infinite recursion
+        # Sometimes we can't use pkgs.stdenv.hostPlatform.isLinux due to infinite recursion
         isDarwin = lib.mkOption {
           type = lib.types.bool;
           default = false;

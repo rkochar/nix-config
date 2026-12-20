@@ -2,6 +2,6 @@
 
 {
   environment.systemPackages = [
-    inputs.vortex.packages.${pkgs.system}.vortex
+    inputs.vortex.packages.${pkgs.stdenv.hostPlatform.system}.vortex
   ];
 }

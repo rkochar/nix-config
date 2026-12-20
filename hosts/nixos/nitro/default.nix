@@ -121,12 +121,6 @@ in
         };
       };
     };
-
-    initrd = {
-      systemd = {
-	enable = true;
-      };
-    };
   };
 
   hardware = {

@@ -27,7 +27,7 @@ in
         ./fonts.nix
         ./home-manager.nix
         ./git.nix
-        ./keypassxc.nix
+        ./keepassxc.nix
         ./kitty.nix
         ./neovim.nix
         ./nixos.nix
@@ -74,6 +74,7 @@ in
         pdfarranger
         file
         ddcutil
+        nix-index
         ;
     };
 
