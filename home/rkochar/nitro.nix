@@ -14,7 +14,7 @@
     # ========== Host-specific Optional Configs ==========
     #
     # FIXME(starter): add or remove any optional config directories or files here
-    common/optional/hyprland
+    # common/optional/hyprland
     common/optional/browsers
     common/optional/bazel
     # common/optional/desktops

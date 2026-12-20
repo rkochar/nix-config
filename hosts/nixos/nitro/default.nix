@@ -146,6 +146,9 @@ in
     # };
   };
 
+  # https://github.com/nix-community/home-manager/issues/9406
+  documentation.nixos.enable = false;
+
   # https://wiki.nixos.org/wiki/FAQ/When_do_I_update_stateVersion
   system = {
     stateVersion = _stateVersion; # Did you read the comment?

@@ -39,7 +39,7 @@ in
         enable = true;
         vimAlias = true;
         defaultEditor = true;
-        extraLuaConfig = builtins.readFile ./config/neovim/init.lua;
+        initLua = builtins.readFile ./config/neovim/init.lua;
         # waylandSupport = true;
         withRuby = false;
         withPython3 = false;
