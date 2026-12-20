@@ -166,6 +166,11 @@
       url = "github:cachix/git-hooks.nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # Noctilia for Hyprland
+    noctalia = {
+      url = "github:noctalia-dev/noctalia";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     # nixCats
     # https://github.com/BirdeeHub/nixCats-nvim/blob/main/templates/home-manager/default.nix

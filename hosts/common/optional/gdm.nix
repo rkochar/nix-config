@@ -5,7 +5,7 @@
     };
 
     displayManager = {
-      gdm.enable = true;
+      gdm.enable = false;
     };
 
     desktopManager = {

@@ -49,6 +49,8 @@ in
       # FIXME(starter): add or remove any optional host-level configuration files the host will use
       # The following are for example sake only and are not necessarily required.
       # openssh should move to core
+      "hosts/common/optional/hyprland.nix"
+      "hosts/common/optional/greetd.nix"
       "hosts/common/optional/gaming.nix"
       "hosts/common/optional/services/openssh.nix" # allow remote SSH access
       "hosts/common/optional/services/tlp.nix" # laptop power management
@@ -88,18 +90,18 @@ in
     loader = {
       timeout = 5;
       efi = {
-	canTouchEfiVariables = true;
-	efiSysMountPoint = "/boot";
+	    canTouchEfiVariables = true;
+	    efiSysMountPoint = "/boot";
       };
 
       systemd-boot = {
-	enable = true;
-	configurationLimit = lib.mkDefault 5;
+	    enable = true;
+	    configurationLimit = lib.mkDefault 15;
 
-	edk2-uefi-shell = {
-	  enable = true;  # Needed to boot into devices in another disk.
+	    edk2-uefi-shell = {
+	      enable = true;  # Needed to boot into devices in another disk.
           sortKey = "z_edk2";
-	};
+	    };
 
         extraEntries = {
 	  "grub.conf" = ''
@@ -127,8 +129,10 @@ in
     };
   };
 
-  # Host specific hardware config for gaming
   hardware = {
+    i2c.enable = true;
+
+    # Host specific hardware config for gaming
     nvidia = {
       prime = {
         nvidiaBusId = "PCI:01:00:0";

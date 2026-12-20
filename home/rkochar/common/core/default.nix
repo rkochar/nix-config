@@ -73,6 +73,8 @@ in
         keepassxc
         tradingview
         pdfarranger
+        file
+        ddcutil
         ;
     };
 

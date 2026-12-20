@@ -48,7 +48,7 @@
   # of optimisations be temporarily applied to the host OS and/or a game process
   # usage: gamemoderun ./game
   # in steam launch options: gamemoderun %command%
-  programs.gamemode.enable = true;
+  programs.gamemode.enable = false;
 
   environment.systemPackages = with pkgs; [
     protonup-qt
