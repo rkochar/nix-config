@@ -14,7 +14,7 @@
     };
 
     upower = {
-      enable = lib.mkForce false;
+      enable = lib.mkForce true;
     };
   };
 }

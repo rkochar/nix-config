@@ -96,7 +96,7 @@ in
 
       systemd-boot = {
 	    enable = true;
-	    configurationLimit = lib.mkDefault 15;
+	    configurationLimit = lib.mkDefault 25;
 
 	    edk2-uefi-shell = {
 	      enable = true;  # Needed to boot into devices in another disk.

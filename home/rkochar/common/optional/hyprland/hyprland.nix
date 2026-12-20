@@ -19,7 +19,7 @@
     systemd.enable = false;
 
     # Hyprland 0.55+ uses native Lua.
-    configType = "lua";
+    # configType = "lua";
 
     extraConfig = ''
       -- Monitors
